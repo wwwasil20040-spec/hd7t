@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الأصيل لخدمات البحوث والمشاريع العلمية</title>
+<meta name="description" content="مؤسسة الأصيل: إعداد البحوث، الرسائل الجامعية، مشاريع التخرج، التحليل الإحصائي، وحل مسائل الرياضة." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7fafc; --fg:#0f1e3d; --muted:#5b6b8a; --card:#ffffff;
+    --primary:#1a3a8a; --primary-2:#3a7bd5; --accent:#22c1c3;
+    --border:#e3e8f0;
+    --grad-hero:linear-gradient(135deg,#0f1e3d 0%,#1a3a8a 50%,#3a7bd5 100%);
+    --grad-accent:linear-gradient(135deg,#3a7bd5 0%,#22c1c3 100%);
+    --shadow-card:0 4px 24px -8px rgba(15,30,61,.15);
+    --shadow-glow:0 0 60px rgba(58,123,213,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Cairo",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+  .logo{font-weight:800;font-size:1.25rem;color:var(--primary);display:flex;align-items:center;gap:.5rem}
+  .logo span{background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:1.5rem;list-style:none}
+  nav a{font-weight:600;color:var(--fg);transition:color .2s}
+  nav a:hover{color:var(--primary-2)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.4rem;border-radius:.6rem;font-weight:700;border:none;cursor:pointer;transition:all .3s;font-family:inherit;font-size:.95rem}
+  .btn-primary{background:var(--grad-accent);color:#fff;box-shadow:var(--shadow-glow)}
+  .btn-primary:hover{transform:translateY(-2px);opacity:.95}
+  .btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .btn-outline:hover{background:rgba(255,255,255,.1)}
+  .menu-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--primary)}
+  /* Hero */
+  .hero{background:var(--grad-hero);color:#fff;padding:5rem 0 6rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(34,193,195,.2),transparent 50%)}
+  .eyebrow{display:inline-block;padding:.4rem 1rem;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);font-size:.85rem;margin-bottom:1.5rem;border:1px solid rgba(255,255,255,.2)}
+  .hero h1{font-size:clamp(2rem,5vw,3.75rem);font-weight:800;line-height:1.2;max-width:900px;margin:0 auto 1.5rem;position:relative}
+  .gradient-text{background:linear-gradient(135deg,#22c1c3,#7be3e5);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:700px;margin:0 auto 2.5rem;font-size:1.1rem;color:rgba(255,255,255,.85);position:relative}
+  .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;position:relative}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:900px;margin:3.5rem auto 0;position:relative}
+  .stat{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:.9rem;padding:1.2rem .75rem}
+  .stat-val{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;background:linear-gradient(135deg,#22c1c3,#7be3e5);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat-lbl{font-size:.8rem;color:rgba(255,255,255,.75);margin-top:.25rem}
+  /* Sections */
+  section.block{padding:4.5rem 0}
+  .section-head{text-align:center;max-width:700px;margin:0 auto 3rem}
+  .section-head h2{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;margin-bottom:.75rem}
+  .section-head p{color:var(--muted);font-size:1.05rem}
+  .grid{display:grid;gap:1.25rem}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1.5rem;box-shadow:var(--shadow-card);transition:transform .3s, box-shadow .3s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 32px -10px rgba(15,30,61,.2)}
+  .icon-box{width:48px;height:48px;border-radius:.75rem;background:var(--grad-accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;margin-bottom:1rem;box-shadow:var(--shadow-glow)}
+  .card h3{font-size:1.15rem;margin-bottom:.5rem}
+  .card p{color:var(--muted);font-size:.92rem}
+  .tools{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.35rem}
+  .tag{background:#eef3fb;color:var(--primary);font-size:.75rem;padding:.25rem .6rem;border-radius:.4rem;font-weight:600}
+  .subtle-bg{background:linear-gradient(180deg,#f7fafc,#eef3fb)}
+  /* CTA */
+  .cta-box{background:var(--grad-hero);color:#fff;border-radius:1.5rem;padding:3rem 1.5rem;text-align:center;box-shadow:var(--shadow-card)}
+  .cta-box h2{font-size:clamp(1.5rem,3.5vw,2.25rem);margin-bottom:.75rem}
+  .cta-box p{color:rgba(255,255,255,.85);margin-bottom:1.5rem}
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem}
+  .info-card{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1.25rem;display:flex;align-items:center;gap:1rem;margin-bottom:1rem;box-shadow:var(--shadow-card)}
+  .info-card .icon-box{margin:0;width:42px;height:42px;font-size:1.2rem}
+  .info-card strong{display:block;font-size:.95rem;margin-bottom:.15rem}
+  .info-card span{color:var(--muted);font-size:.9rem;direction:ltr;text-align:start;display:inline-block}
+  form{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1.5rem;box-shadow:var(--shadow-card)}
+  .field{margin-bottom:1rem}
+  .field label{display:block;font-weight:600;margin-bottom:.4rem;font-size:.9rem}
+  .field input,.field textarea{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:.5rem;font-family:inherit;font-size:.95rem;background:#fafbfd;transition:border-color .2s}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--primary-2)}
+  /* Footer */
+  footer{background:#0f1e3d;color:#cfd8e8;padding:2.5rem 0 1.5rem;text-align:center;margin-top:3rem}
+  footer .logo{justify-content:center;color:#fff;margin-bottom:.5rem}
+  footer p{font-size:.9rem;color:#9aa8c2}
+  /* WhatsApp float */
+  .wa-float{position:fixed;bottom:20px;left:20px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 6px 20px rgba(37,211,102,.5);z-index:100;transition:transform .3s}
+  .wa-float:hover{transform:scale(1.1)}
+  /* Responsive */
+  @media (max-width: 900px){
+    .grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width: 640px){
+    nav ul{display:none;position:absolute;top:100%;right:0;left:0;background:#fff;flex-direction:column;padding:1rem;border-bottom:1px solid var(--border);gap:.5rem}
+    nav ul.open{display:flex}
+    .menu-toggle{display:block}
+    .grid-3,.grid-4{grid-template-columns:1fr}
+    .hero{padding:3.5rem 0 4rem}
+    section.block{padding:3rem 0}
+  }
+  /* Lang toggle */
+  .lang-btn{background:transparent;border:1px solid var(--border);padding:.4rem .8rem;border-radius:.5rem;cursor:pointer;font-weight:700;color:var(--primary);font-family:inherit}
+  .hidden{display:none!important}
+  /* Animations */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .fade-up{animation:fadeUp .8s ease both}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">📚 الأصيل <span>للبحوث العلمية</span></a>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+        <li><a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
+        <li><a href="#about" data-ar="عن المؤسسة" data-en="About">عن المؤسسة</a></li>
+        <li><a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+      <button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="eyebrow fade-up" data-ar="✨ خبرة أكاديمية موثوقة" data-en="✨ Trusted Academic Expertise">✨ خبرة أكاديمية موثوقة</div>
+    <h1 class="fade-up" data-ar='الأصيل لخدمات <span class="gradient-text">البحوث والمشاريع العلمية</span>' data-en='Al-Aseel for <span class="gradient-text">Academic Research & Projects</span>'>
+      الأصيل لخدمات <span class="gradient-text">البحوث والمشاريع العلمية</span>
+    </h1>
+    <p class="fade-up" data-ar="نقدم خدمات إعداد البحوث، الرسائل الجامعية، التحليل الإحصائي (SPSS, R)، وحل مسائل الرياضة لجميع الكليات ومراحل البكالوريوس والماجستير والدكتوراه." data-en="We provide research preparation, theses, statistical analysis (SPSS, R), and math problem solving for all faculties — Bachelor, Master, and PhD levels.">
+      نقدم خدمات إعداد البحوث، الرسائل الجامعية، التحليل الإحصائي (SPSS, R)، وحل مسائل الرياضة لجميع الكليات ومراحل البكالوريوس والماجستير والدكتوراه.
+    </p>
+    <div class="hero-cta fade-up">
+      <a href="#contact" class="btn btn-primary" data-ar="اطلب استشارة مجانية ←" data-en="Request Free Consultation →">اطلب استشارة مجانية ←</a>
+      <a href="#services" class="btn btn-outline" data-ar="استعرض الخدمات" data-en="View Services">استعرض الخدمات</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-val">+500</div><div class="stat-lbl" data-ar="بحث منجز" data-en="Completed Research">بحث منجز</div></div>
+      <div class="stat"><div class="stat-val">+200</div><div class="stat-lbl" data-ar="باحث وأكاديمي" data-en="Researchers Served">باحث وأكاديمي</div></div>
+      <div class="stat"><div class="stat-val">98%</div><div class="stat-lbl" data-ar="رضا العملاء" data-en="Client Satisfaction">رضا العملاء</div></div>
+      <div class="stat"><div class="stat-val">24/7</div><div class="stat-lbl" data-ar="دعم مستمر" data-en="Continuous Support">دعم مستمر</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="block subtle-bg" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-ar="خدماتنا الأكاديمية" data-en="Our Academic Services">خدماتنا الأكاديمية</h2>
+      <p data-ar="حلول متكاملة للباحثين وطلاب الدراسات العليا في جميع التخصصات" data-en="Complete solutions for researchers and graduate students across all disciplines">حلول متكاملة للباحثين وطلاب الدراسات العليا في جميع التخصصات</p>
+    </div>
+    <div class="grid grid-3" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="block" id="about">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-ar="عن مؤسسة الأصيل" data-en="About Al-Aseel">عن مؤسسة الأصيل</h2>
+      <p data-ar="مؤسسة متخصصة في تقديم الخدمات البحثية والأكاديمية بمعايير جودة عالية" data-en="Specialized in academic and research services with high-quality standards">مؤسسة متخصصة في تقديم الخدمات البحثية والأكاديمية بمعايير جودة عالية</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon-box">🎯</div><h3 data-ar="الدقة والاحترافية" data-en="Accuracy & Professionalism">الدقة والاحترافية</h3><p data-ar="نلتزم بمعايير البحث العلمي الرصين في كل مشروع." data-en="We adhere to rigorous scientific research standards in every project.">نلتزم بمعايير البحث العلمي الرصين في كل مشروع.</p></div>
+      <div class="card"><div class="icon-box">⏱️</div><h3 data-ar="الالتزام بالمواعيد" data-en="On-Time Delivery">الالتزام بالمواعيد</h3><p data-ar="نسلّم أعمالك في الوقت المحدد دون تأخير." data-en="Your work is delivered on time, every time.">نسلّم أعمالك في الوقت المحدد دون تأخير.</p></div>
+      <div class="card"><div class="icon-box">🤝</div><h3 data-ar="السرية التامة" data-en="Full Confidentiality">السرية التامة</h3><p data-ar="نضمن خصوصية بياناتك وأبحاثك بشكل كامل." data-en="We guarantee complete privacy of your data and research.">نضمن خصوصية بياناتك وأبحاثك بشكل كامل.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="block">
+  <div class="container">
+    <div class="cta-box">
+      <h2 data-ar="جاهز لبدء مشروعك البحثي؟" data-en="Ready to start your research project?">جاهز لبدء مشروعك البحثي؟</h2>
+      <p data-ar="احصل على  سعر  خلال ساعات" data-en="Get a free quote within hours">احصل على عرض سعر خلال ساعات</p>
+      <a href="https://wa.me/218919769019" target="_blank" class="btn btn-primary" data-ar="تواصل عبر واتساب" data-en="Contact via WhatsApp">تواصل عبر واتساب</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="block subtle-bg" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h2>
+      <p data-ar="نحن هنا للإجابة على استفساراتك" data-en="We're here to answer your questions">نحن هنا للإجابة على استفساراتك</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-card"><div class="icon-box">📱</div><div><strong data-ar="الهاتف / واتساب" data-en="Phone / WhatsApp">الهاتف / واتساب</strong><span>0919769019</span></div></div>
+        <a href="https://wa.me/218919769019" target="_blank" class="info-card" style="cursor:pointer"><div class="icon-box">💬</div><div><strong>WhatsApp</strong><span data-ar="افتح محادثة مباشرة" data-en="Open direct chat">افتح محادثة مباشرة</span></div></a>
+        <div class="info-card"><div class="icon-box">🕐</div><div><strong data-ar="ساعات العمل" data-en="Working Hours">ساعات العمل</strong><span data-ar="يومياً 9 صباحاً - 11 مساءً" data-en="Daily 9 AM - 11 PM">يومياً 9 صباحاً - 11 مساءً</span></div></div>
+      </div>
+      <form onsubmit="sendForm(event)">
+        <div class="field"><label data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label><input id="fName" required></div>
+        <div class="field"><label data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label><input id="fPhone" required></div>
+        <div class="field"><label data-ar="نوع الخدمة" data-en="Service Type">نوع الخدمة</label><input id="fService" placeholder="بحث / تحليل / رياضة..."></div>
+        <div class="field"><label data-ar="تفاصيل الطلب" data-en="Request Details">تفاصيل الطلب</label><textarea id="fMsg" rows="4" required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo">📚 الأصيل <span style="background:linear-gradient(135deg,#22c1c3,#7be3e5);-webkit-background-clip:text;background-clip:text;color:transparent">للبحوث العلمية</span></div>
+    <p data-ar="© 2025 مؤسسة الأصيل لخدمات البحوث والمشاريع العلمية. جميع الحقوق محفوظة." data-en="© 2025 Al-Aseel for Academic Research & Projects. All rights reserved.">© 2025 مؤسسة الأصيل لخدمات البحوث والمشاريع العلمية. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/218919769019" target="_blank" class="wa-float" title="WhatsApp">💬</a>
+
+<script>
+const SERVICES = [
+  { icon:"📊", ar:{t:"التحليل الإحصائي",d:"تحليل بياناتك بدقة باستخدام SPSS و R مع تفسير شامل للنتائج."}, en:{t:"Statistical Analysis",d:"Accurate data analysis using SPSS and R with full result interpretation."}, tools:["SPSS","R","Excel"] },
+  { icon:"📚", ar:{t:"البحوث العلمية",d:"إعداد بحوث لجميع الكليات: طب، هندسة، تجارة، تربية، آداب، حقوق، علوم، شريعة."}, en:{t:"Scientific Research",d:"Research preparation for all faculties: Medicine, Engineering, Business, Education, Arts, Law, Sciences."}, tools:["BSc","MSc","PhD"] },
+  { icon:"🎓", ar:{t:"الرسائل الجامعية",d:"إعداد رسائل الماجستير والدكتوراه وفق المعايير الأكاديمية المعتمدة."}, en:{t:"Theses & Dissertations",d:"Master's and PhD theses prepared per accredited academic standards."}, tools:["APA","MLA","Chicago"] },
+  { icon:"📐", ar:{t:"حل مسائل الرياضة",d:"حل مسائل التفاضل والتكامل، الجبر، الإحصاء، والرياضيات العامة لجميع المستويات."}, en:{t:"Math Problem Solving",d:"Calculus, algebra, statistics, and general math solutions for all levels."}, tools:["Calculus","Algebra","Statistics"] },
+  { icon:"📝", ar:{t:"مشاريع التخرج",d:"إعداد مشاريع تخرج متكاملة لطلاب البكالوريوس في مختلف التخصصات."}, en:{t:"Graduation Projects",d:"Complete graduation projects for Bachelor students across disciplines."}, tools:["Research","Coding","Reports"] },
+  { icon:"🌐", ar:{t:"الترجمة الأكاديمية",d:"ترجمة الأبحاث والمقالات العلمية بين العربية والإنجليزية باحترافية."}, en:{t:"Academic Translation",d:"Professional translation of papers and scientific articles between Arabic and English."}, tools:["AR","EN"] },
+];
+
+function renderServices(){
+  const lang = document.documentElement.lang;
+  const grid = document.getElementById('servicesGrid');
+  grid.innerHTML = SERVICES.map(s=>{
+    const v = lang==='ar'?s.ar:s.en;
+    return `<div class="card"><div class="icon-box">${s.icon}</div><h3>${v.t}</h3><p>${v.d}</p><div class="tools">${s.tools.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`;
+  }).join('');
+}
+
+function toggleLang(){
+  const html = document.documentElement;
+  const isAr = html.lang === 'ar';
+  html.lang = isAr ? 'en' : 'ar';
+  html.dir = isAr ? 'ltr' : 'rtl';
+  document.getElementById('langBtn').textContent = isAr ? 'ع' : 'EN';
+  document.querySelectorAll('[data-ar]').forEach(el=>{
+    el.innerHTML = isAr ? el.dataset.en : el.dataset.ar;
+  });
+  renderServices();
+}
+
+function sendForm(e){
+  e.preventDefault();
+  const name = document.getElementById('fName').value;
+  const phone = document.getElementById('fPhone').value;
+  const service = document.getElementById('fService').value;
+  const msg = document.getElementById('fMsg').value;
+  const text = `طلب جديد من موقع الأصيل:%0A%0Aالاسم: ${name}%0Aالهاتف: ${phone}%0Aالخدمة: ${service}%0Aالتفاصيل: ${msg}`;
+  window.open(`https://wa.me/218919769019?text=${text}`,'_blank');
+}
+
+renderServices();
+</script>
+</body>
+</html>
